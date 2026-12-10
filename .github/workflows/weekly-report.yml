@@ -1,9 +1,7 @@
 name: Weekly Report
 
 on:
-  schedule:
-    # Monday 06:00 UTC
-    - cron: '0 6 * * 1'
+  # Scheduled cron disabled to avoid waking Neon DB while project is idle.
   workflow_dispatch: {}
 
 jobs:

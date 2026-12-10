@@ -7,6 +7,18 @@ product vision and detailed requirements see [PRODUCT.md](./PRODUCT.md) and
 [DESIGN.md](./DESIGN.md); production-readiness analysis and the execution plan
 are in [Plans/Gap-Analysis.md](./Plans/Gap-Analysis.md).
 
+## Status: Parked (DB-Saving Mode — since 2026-12-10)
+
+Several background triggers and crawler endpoints are intentionally disabled to stop idle Neon database compute consumption while the project is inactive. **Re-enable these before launching or resuming active development:**
+
+| Item | File | Current state | How to re-enable |
+| --- | --- | --- | --- |
+| Weekly report cron | `.github/workflows/weekly-report.yml` | `schedule` trigger removed (`workflow_dispatch` only) | Restore `schedule: - cron: '0 6 * * 1'` under `on:` |
+| Dependabot PRs | `.github/dependabot.yml` | `open-pull-requests-limit: 0` (stops weekly CI DB runs) | Restore limits (`5` for npm, `3` for github-actions) |
+| Search crawlers | `src/app/robots.ts` | `disallow: "/"`, sitemap removed | Restore `allow: "/"`, scoped `disallow`, and `sitemap` URL |
+| Dynamic sitemap | `src/app/sitemap.ts` | Returns static `[]` (no Prisma queries) | Restore Prisma sitemap generation (use `revalidate = 86400` instead of `force-dynamic` to avoid waking Neon per hit) |
+| Public page caching | `src/app/[locale]/page.tsx`, `explore/page.tsx`, `campaigns/page.tsx` | `export const revalidate = 86400` (24h ISR) | Lower or remove `revalidate` if real-time updates are needed |
+
 ## Prerequisites
 
 - Node.js 20+
@@ -79,5 +91,4 @@ E2E details, seeded users, and conventions are documented in
 `.github/workflows/test.yml` runs lint, type-check, build, dependency audit,
 i18n parity, unit tests, API contract tests, full e2e tests, and a database
 schema-drift check on push/PR to `main` and `develop`. `.github/workflows/weekly-report.yml`
-sends the weekly admin summary email on a schedule (host-independent; not tied
-to a specific PaaS).
+sends the weekly admin summary email (currently manual-only via `workflow_dispatch`; see [Status: Parked](#status-parked-db-saving-mode--since-2026-12-10)).

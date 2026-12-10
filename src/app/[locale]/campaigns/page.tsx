@@ -3,6 +3,8 @@ import { CampaignStatus, Prisma } from "@prisma/client";
 import { getTranslations } from "next-intl/server";
 import { CampaignsListClient } from "@/components/campaigns/CampaignsListClient";
 
+export const revalidate = 86400;
+
 export async function generateMetadata({
     params,
 }: {

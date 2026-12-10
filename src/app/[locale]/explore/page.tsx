@@ -3,6 +3,8 @@ import { ProjectStatus } from "@prisma/client";
 import { getTranslations } from "next-intl/server";
 import { ExplorePageClient } from "@/components/explore/ExplorePageClient";
 
+export const revalidate = 86400;
+
 export async function generateMetadata({
     params,
 }: {
